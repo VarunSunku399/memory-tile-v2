@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Tiles – Brain Test</title>
+    <link rel="stylesheet" href="memory.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Particle background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">MEMORY <span class="accent">TILES</span></div>
+            <div class="hud">
+                <div class="hud-item">
+                    <span class="hud-label">Level</span>
+                    <span class="hud-value" id="level-display">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Score</span>
+                    <span class="hud-value" id="score-display">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Time</span>
+                    <span class="hud-value" id="time-display">—</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Best</span>
+                    <span class="hud-value" id="best-display">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN GAME AREA -->
+        <main class="main">
+
+            <!-- START SCREEN -->
+            <div class="screen" id="start-screen">
+                <div class="screen-card">
+                    <div class="screen-icon">🧠</div>
+                    <h1 class="screen-title">Memory <span class="accent">Tiles</span></h1>
+                    <p class="screen-desc">Watch the sequence light up, then tap the tiles in the same order. Each level
+                        adds one more step!</p>
+                    <div class="difficulty-picker">
+                        <button class="diff-btn active" data-grid="3" id="diff-easy">3×3 Easy</button>
+                        <button class="diff-btn" data-grid="4" id="diff-medium">4×4 Medium</button>
+                        <button class="diff-btn" data-grid="5" id="diff-hard">5×5 Hard</button>
+                    </div>
+                    <div class="picker-label">⏱ Input Speed</div>
+                    <div class="speed-picker">
+                        <button class="speed-btn active" data-time="0" id="speed-off">∞ Chill</button>
+                        <button class="speed-btn" data-time="5" id="speed-normal">5s Normal</button>
+                        <button class="speed-btn" data-time="3" id="speed-blitz">3s Blitz</button>
+                        <button class="speed-btn" data-time="1.5" id="speed-insane">1.5s Insane</button>
+                    </div>
+                    <button class="primary-btn" id="start-btn">START GAME</button>
+                </div>
+            </div>
+
+            <!-- GAME OVER SCREEN -->
+            <div class="screen hidden" id="gameover-screen">
+                <div class="screen-card">
+                    <div class="screen-icon" id="result-icon">💥</div>
+                    <h2 class="screen-title" id="result-title">Wrong!</h2>
+                    <p class="screen-desc" id="result-desc">You made it to level 1</p>
+                    <div class="final-stats">
+                        <div class="stat-row">
+                            <span>Final Score</span>
+                            <span id="final-score" class="accent">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Levels Cleared</span>
+                            <span id="final-levels" class="accent">0</span>
+                        </div>
+                        <div class="stat-row" id="timeout-row" style="display:none">
+                            <span>Cause</span>
+                            <span id="final-cause" class="accent">⏰ Timeout</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Best Score</span>
+                            <span id="final-best" class="accent">0</span>
+                        </div>
+                    </div>
+                    <button class="primary-btn" id="retry-btn">PLAY AGAIN</button>
+                    <button class="secondary-btn" id="menu-btn">MAIN MENU</button>
+                </div>
+            </div>
+
+            <!-- GAME BOARD -->
+            <div class="game-wrapper hidden" id="game-wrapper">
+                <div class="status-bar">
+                    <div class="status-pill" id="status-pill">
+                        <span id="status-text">Get Ready…</span>
+                    </div>
+                </div>
+
+                <!-- Timer ring (only shown during input phase with a time limit) -->
+                <div class="timer-ring-wrap hidden" id="timer-ring-wrap">
+                    <svg class="timer-ring" viewBox="0 0 60 60" id="timer-svg">
+                        <circle class="ring-track" cx="30" cy="30" r="26" />
+                        <circle class="ring-fill" cx="30" cy="30" r="26" id="ring-fill" />
+                    </svg>
+                    <span class="timer-number" id="timer-number">5</span>
+                </div>
+
+                <div class="grid" id="grid"></div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <button class="quit-btn" id="quit-btn">✕ Quit to Menu</button>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="memory.js"></script>
+</body>
+
+</html>
